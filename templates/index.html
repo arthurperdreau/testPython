@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h1><a href="/add">+</a></h1>
+{% for post in posts %}
+<h2>Article {{ post.id }}</h2>
+<p>title : {{ post.title }} </p>
+{% endfor %}
+</body>
+</html>

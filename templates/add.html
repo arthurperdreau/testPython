@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter un article</title>
+</head>
+<body>
+    <h1>Ajouter un nouvel article</h1>
+    <form action="/add" method="post">
+        <label for="title">Titre :</label><br>
+        <input type="text" id="title" name="title" required><br><br>
+
+        <label for="content">Contenu :</label><br>
+        <textarea id="content" name="content" required></textarea><br><br>
+
+        <label for="category">Catégorie :</label><br>
+        <select id="category" name="category_id" required>
+            <option value="">-- Choisir une catégorie --</option>
+            {% for cat in categories %}
+                <option value="{{ cat.id }}">{{ cat.name }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <button type="submit">Enregistrer</button>
+    </form>
+
+    <a href="{{ url_for('index') }}">Retour à la liste</a>
+</body>
+</html>
